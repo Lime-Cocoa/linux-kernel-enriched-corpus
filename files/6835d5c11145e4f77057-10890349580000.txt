@@ -1,0 +1,12 @@
+# https://syzkaller.appspot.com/bug?id=1743e9f0c7f59c0e5f65d7f6e0cba2b57afddfc2
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":5,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+pipe(&(0x7f0000000140))
+setsockopt$RXRPC_SECURITY_KEYRING(0xffffffffffffffff, 0x110, 0x2, 0x0, 0x0)
+bpf$PROG_LOAD(0x5, 0x0, 0x0)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000000)='./sys\x00', 0x1ff)
+socket(0x8, 0x5, 0x5f68)
+mount(0x0, &(0x7f0000000080)='./sys\x00', &(0x7f00000000c0)='sysfs\x00', 0x0, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000100)='./sys/devices/system/cpu/smt/control\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000140)='off', 0x3)
+write(r0, &(0x7f0000000180)='on', 0x2)
