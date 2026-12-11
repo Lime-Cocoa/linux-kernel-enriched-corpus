@@ -1,0 +1,12 @@
+# https://syzkaller.appspot.com/bug?id=29e5d0b24fed164e599f08eca57e8f9d0fdcae3f
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+mmap(&(0x7f0000000000/0xb36000)=nil, 0xb36000, 0x3, 0x8031, 0xffffffffffffffff, 0x0)
+getrandom(&(0x7f0000000c00)=""/286, 0xffffff9a, 0x0)
+madvise(&(0x7f0000000000/0xc00000)=nil, 0xc00000, 0x15)
+r0 = openat$kvm(0x0, &(0x7f0000000600), 0x0, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+r2 = syz_kvm_setup_syzos_vm$x86(r1, &(0x7f0000c00000/0x400000)=nil)
+r3 = syz_kvm_add_vcpu$x86(r2, &(0x7f0000000640)={0x0, &(0x7f0000000680)=[@enable_nested={0x12c, 0x18}, @nested_create_vm={0x12d, 0x18}, @nested_intel_vmwrite_mask={0x154, 0x38, {0x0, @control32=0x4002, 0x0, 0x80}}, @nested_load_code={0x12e, 0x1b, {0x0, "f40f08"}}, @nested_vmlaunch={0x12f, 0x18}], 0x9b})
+ioctl$KVM_CAP_HYPERV_ENLIGHTENED_VMCS(r3, 0x4068aea3, &(0x7f0000000780)={0xa3, 0x0, 0x0})
+ioctl$KVM_RUN(r3, 0xae80, 0x0)
