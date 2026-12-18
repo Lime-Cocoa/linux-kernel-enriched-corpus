@@ -1,0 +1,13 @@
+# https://syzkaller.appspot.com/bug?id=af5f1e698421629afe678fafb2eb6bfd743845db
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+mknodat$md(0xffffff9c, &(0x7f0000000200)='./md0\x00', 0x6180, 0x0)
+r0 = openat$md_node(0xffffff9c, &(0x7f0000000240)='./md0\x00', 0x2, 0x0)
+ioctl$SET_ARRAY_INFO(r0, 0x40480923, &(0x7f0000000280)={0x0, 0x5a, 0x0, 0x0, 0x5, 0x800, 0x0, 0x3, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x2, 0x10000})
+ioctl$ADD_NEW_DISK(r0, 0x40140921, &(0x7f0000000340)={0x1, {0x1, 0x1}, 0x1, 0x6})
+r1 = openat$md_sysfs(0xffffff9c, &(0x7f00000000c0)={'/sys/block/md', @num=0x0, '/md/', @array='level\x00'}, 0x1, 0x0)
+write$md_sysfs(r1, &(0x7f0000000100)=@str='raid1', 0x5)
+r2 = openat$md_sysfs(0xffffff9c, &(0x7f0000000140)={'/sys/block/md', @num=0x0, '/md/', @array='raid_disks\x00'}, 0x1, 0x0)
+write$md_sysfs(r2, &(0x7f0000000380)=@num=0x32, 0x14)
+r3 = openat$md_sysfs(0xffffff9c, &(0x7f0000000400)={'/sys/block/md', @num=0x0, '/md/', @array='array_state\x00'}, 0x1, 0x0)
+write$md_sysfs(r3, &(0x7f0000000440)=@str='active', 0x6)
