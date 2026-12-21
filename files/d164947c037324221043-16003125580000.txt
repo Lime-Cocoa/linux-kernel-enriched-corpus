@@ -1,0 +1,7 @@
+# https://syzkaller.appspot.com/bug?id=8c73f3470322d6ae758d6feced0518977a3a20d1
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000380)='./sys\x00', 0x9d)
+mount(0x0, &(0x7f0000000080)='./sys\x00', &(0x7f00000000c0)='sysfs\x00', 0x0, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000100)='./sys/bus/acpi/devices/device:00/uevent\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000300)="61646400b4e07fcf22169cf1972e948e8a7781d83e6204df331fa50a943ce733cc3b7fa9ac36ad1b70a8043d3d5d95163c325d390809d0abfb5d43cd893fa987a860fb56bfac8efe5e23d0c0bb026f68d80b80ac60abe0dd4dd47327821db79a41bee0ee68b0d5aa016e0313fbe20816433fe7aa84b9a8283c96fd3b3531", 0x7e)
