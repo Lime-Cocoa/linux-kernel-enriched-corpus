@@ -1,0 +1,7 @@
+# https://syzkaller.appspot.com/bug?id=40b97e1ceaf8bdd0915358a98e764d0de74ae4ce
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":7,"slowdown":1,"sandbox":"none","sandbox_arg":0,"leak":true,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+syz_usb_connect(0x5, 0x36, &(0x7f0000001180)=ANY=[@ANYBLOB="12010002ff040140861246200001010203010902200001010080fa0904000002ff0401000705810200020007050102"], 0x0)
+r0 = syz_init_net_socket$nl_generic(0x10, 0x3, 0x10)
+r1 = syz_genetlink_get_family_id$nfc(&(0x7f00000011c0), r0)
+sendmsg$NFC_CMD_DEV_UP(r0, &(0x7f0000001200)={0x0, 0x0, &(0x7f0000001240)={&(0x7f0000001280)=ANY=[@ANYBLOB="1c000000", @ANYRES16=r1, @ANYBLOB="010000000000000000000200000008000100", @ANYRES32=0x2], 0x1c}}, 0x0)
